@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_DB: aforo
+      POSTGRES_USER: aforo_dev
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-aforo-aula-local}"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "aforo_dev", "-d", "aforo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Database__Host: db
+      Database__Port: "5432"
+      Database__Name: aforo
+      Database__User: aforo_dev
+      Database__Password: "${POSTGRES_PASSWORD:-aforo-aula-local}"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

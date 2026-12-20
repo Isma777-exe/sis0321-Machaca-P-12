@@ -9,8 +9,13 @@ builder.Services.AddProblemDetails();
 builder.Services.AddAforoInfrastructure(builder.Configuration);
 builder.Services.AddScoped<AforoService>();
 
+
+
+
 var app = builder.Build();
 app.UseExceptionHandler();
+
+
 
 app.MapGet("/", () => Results.Ok(new
 {
