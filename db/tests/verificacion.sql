@@ -54,3 +54,54 @@ SELECT nombre, ingresos, salidas, ocupacion, pct, cupo
 FROM v_ocupacion
 WHERE nombre = 'Salón D';
 ROLLBACK;
+
+-- Casos borde de maestro (H1/RN-03): cada rechazo usa BEGIN/ROLLBACK
+-- para no contaminar el dataset dorado. Ejecutar sin ON_ERROR_STOP:
+-- los ERROR esperados son parte de la evidencia.
+
+-- 9. Nombre duplicado -> debe fallar con ERROR 23505 (UNIQUE), sin segundo registro
+BEGIN;
+INSERT INTO salon (nombre, capacidad, pct_aviso) VALUES ('Salón A', 50, NULL);
+ROLLBACK;
+
+-- 10. Capacidad <= 0 -> debe fallar con ERROR 23514 (CHECK capacidad > 0)
+BEGIN;
+INSERT INTO salon (nombre, capacidad, pct_aviso) VALUES ('Salón Borde', 0, NULL);
+ROLLBACK;
+
+-- 11. Cantidad <= 0 -> debe fallar con ERROR 23514 (CHECK cantidad > 0, RN-03)
+BEGIN;
+INSERT INTO acceso (salon_id, tipo, cantidad)
+VALUES ((SELECT id FROM salon WHERE nombre = 'Salón B'), 'INGRESO', 0);
+ROLLBACK;
+
+BEGIN;
+INSERT INTO acceso (salon_id, tipo, cantidad)
+VALUES ((SELECT id FROM salon WHERE nombre = 'Salón A'), 'SALIDA', -5);
+ROLLBACK;
+
+-- 12. pct_aviso fuera de rango (<= 0 o > 100) -> ERROR 23514 (CHECK, RN-05)
+BEGIN;
+INSERT INTO salon (nombre, capacidad, pct_aviso) VALUES ('Salón Borde', 50, 0);
+ROLLBACK;
+
+BEGIN;
+INSERT INTO salon (nombre, capacidad, pct_aviso) VALUES ('Salón Borde', 50, 101);
+ROLLBACK;
+
+-- 13. Panel con varias alertas -> ordenado por brecha DESC (H7)
+BEGIN;
+UPDATE salon SET pct_aviso = 80 WHERE nombre = 'Salón C';
+-- Esperado: Salón C (95 - 80 = 15.00) primero, Salón A (10.00) después
+SELECT nombre, pct, pct_aviso, brecha
+FROM v_panel_aforo;
+ROLLBACK;
+
+-- 14. Panel vacío -> sin alertas cuando ningún salón supera su umbral (H7/H8)
+BEGIN;
+UPDATE salon SET pct_aviso = NULL;
+-- Esperado: 0 filas
+SELECT nombre, brecha FROM v_panel_aforo;
+-- Esperado: salones_en_alerta = 0, brecha_total = 0
+SELECT salones_en_alerta, brecha_total FROM v_resumen_aforo;
+ROLLBACK;

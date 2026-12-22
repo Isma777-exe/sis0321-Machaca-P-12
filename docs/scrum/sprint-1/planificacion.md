@@ -33,23 +33,23 @@ $H_{RD} = H_I / 0.65$
 
 | ID | Elemento | h ideales | Estado |
 |---|---|---:|---|
-| H1 | **Registrar salón maestro** | **2** | Pendiente |
-| T1.1 | DDL tabla `salon` (`UNIQUE(nombre)`, `CHECK capacidad>0`) + pruebas | 1 | Pendiente |
-| T1.2 | Flujo de registro de salón + prueba de nombre duplicado rechazado | 1 | Pendiente |
-| H2 | **Registrar INGRESO con validación de capacidad** | **4** | Pendiente |
-| T2.1 | DDL tabla `acceso` (FK, `CHECK tipo`, `CHECK cantidad>0`) | 1 | Pendiente |
-| T2.2 | Registro de INGRESO (`INSERT` transaccional) | 1 | Pendiente |
-| T2.3 | Trigger `fn_validar_acceso`: validación de capacidad + bloqueo `FOR UPDATE` | 1.5 | Pendiente |
-| T2.4 | Pruebas: límite exacto permitido; exceso rechazado sin registro | 0.5 | Pendiente |
-| H3 | **Registrar SALIDA con regla de rechazo** | **4** | Pendiente |
-| T3.1 | Registro de SALIDA (`INSERT` transaccional) | 1 | Pendiente |
-| T3.2 | Trigger: validación `salida ≤ ocupación` | 1 | Pendiente |
-| T3.3 | Pruebas: salida exacta→0; exceso rechazado; cantidad≤0 rechazada | 1 | Pendiente |
-| T3.4 | Manejo del error de rechazo (mensaje / 409 `problem+json`) | 1 | Pendiente |
-| H4 | **Consultar saldo derivado** | **3** | Pendiente |
-| T4.1 | Vista `v_ocupacion` (CTE, cast `numeric`, `pct`, `cupo`) | 1.5 | Pendiente |
-| T4.2 | Verificación manual con dataset dorado (A=90, B=80, C=95) | 1 | Pendiente |
-| T4.3 | Consulta / pantalla de ocupación | 0.5 | Pendiente |
+| H1 | **Registrar salón maestro** | **2** | Hecha |
+| T1.1 | DDL tabla `salon` (`UNIQUE(nombre)`, `CHECK capacidad>0`) + pruebas | 1 | Hecha |
+| T1.2 | Flujo de registro de salón + prueba de nombre duplicado rechazado | 1 | Hecha |
+| H2 | **Registrar INGRESO con validación de capacidad** | **4** | Hecha |
+| T2.1 | DDL tabla `acceso` (FK, `CHECK tipo`, `CHECK cantidad>0`) | 1 | Hecha |
+| T2.2 | Registro de INGRESO (`INSERT` transaccional) | 1 | Hecha |
+| T2.3 | Trigger `fn_validar_acceso`: validación de capacidad + bloqueo `FOR UPDATE` | 1.5 | Hecha |
+| T2.4 | Pruebas: límite exacto permitido; exceso rechazado sin registro | 0.5 | Hecha |
+| H3 | **Registrar SALIDA con regla de rechazo** | **4** | Hecha |
+| T3.1 | Registro de SALIDA (`INSERT` transaccional) | 1 | Hecha |
+| T3.2 | Trigger: validación `salida ≤ ocupación` | 1 | Hecha |
+| T3.3 | Pruebas: salida exacta→0; exceso rechazado; cantidad≤0 rechazada | 1 | Hecha |
+| T3.4 | Manejo del error de rechazo (mensaje / 409 `problem+json`) | 1 | Hecha |
+| H4 | **Consultar saldo derivado** | **3** | Hecha |
+| T4.1 | Vista `v_ocupacion` (CTE, cast `numeric`, `pct`, `cupo`) | 1.5 | Hecha |
+| T4.2 | Verificación manual con dataset dorado (A=90, B=80, C=95) | 1 | Hecha |
+| T4.3 | Consulta / pantalla de ocupación | 0.5 | Hecha |
 | | **Total Sprint 1** | **13** | |
 
 Orden sugerido por dependencias: H1 → H2 → H3 → H4.
@@ -92,4 +92,12 @@ Día 3: "H2 y H3 al 80 %. Trigger rechaza exceso de capacidad."
 - INGRESO/SALIDA válidos se registran; inválidos se rechazan sin dejar registro (RN-02).
 - `v_ocupacion` reproduce el dataset dorado y el saldo = Σ eventos (RN-01).
 - Pasan los casos borde: cantidad≤0, nombre duplicado, capacidad≤0, exceso de capacidad, salida>ocupación.
+
+## Cierre (retrospectivo)
+
+Todas las historias/tareas del backlog quedaron en **Hecha** al completar
+la BD, la API y el frontend (verificación: `db/tests/verificacion.sql`
+casos 1–14 y checklist manual de la guía 3 §13). El burndown «Real» y la
+bitácora diaria no se registraron día a día; este cierre los sustituye
+sin inventar datos. Definición de terminado: [`../dod.md`](../dod.md).
 

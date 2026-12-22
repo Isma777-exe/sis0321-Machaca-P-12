@@ -122,3 +122,26 @@ Como **Administrador de Salón o Gerente**, quiero **ver un resumen con el núme
 Estimación: 2 horas ideales\
 Valor: Alto \
 Riesgo: Bajo
+
+---
+
+## Evidencia actual (BD + API + frontend con Docker)
+
+Trazabilidad historia → script SQL → endpoint → componente de UI.
+La verificación SQL (`db/tests/verificacion.sql`, casos 1–14) y la
+checklist manual de la guía 3 §13 ejercitan cada fila.
+
+| Historia | Script / vista | Endpoint | Componente UI |
+| --- | --- | --- | --- |
+| H1 Registrar salón | `01_schema.sql` (`UNIQUE`, `CHECK capacidad>0`) | `POST /salones` (409 duplicado) | `CrearSalonForm` |
+| H2 Ingreso | `02_trigger.sql` (`fn_validar_acceso`) | `POST /accesos` (`tipo: ingreso`, 409) | `AccesoForm` |
+| H3 Salida | `02_trigger.sql` (rechazo salida > ocupación) | `POST /accesos` (`tipo: salida`, 409) | `AccesoForm` |
+| H4 Saldo derivado | `03_views.sql` → `v_ocupacion` | `GET /salones`, `GET /salones/{id}/ocupacion` | `SalonCard`, `SalonDetalle` |
+| H5 Umbral | UPDATE `pct_aviso` + CHECK de rango/`NULL` | `PATCH /salones/{id}/aviso` | `CambiarAvisoForm` (en `SalonDetalle`) |
+| H6 Alertas con brecha | `v_alerta_aforo` | `GET /alertas-aforo` | `PanelAlertas` (total) |
+| H7 Panel ordenado | `v_panel_aforo` (`ORDER BY brecha DESC`) | `GET /panel-aforo` | `PanelAlertas` (lista) |
+| H8 Resumen | `v_resumen_aforo` | `GET /resumen-aforo` | `ResumenCards` |
+| Infraestructura | — | `GET /salud`, `GET /` (índice) | `SaludBadge`, pie de diagnóstico |
+
+Regla transversal: la UI no recalcula ocupación ni alertas; las vistas
+SQL y el trigger son la fuente de verdad (RN-01…RN-05).

@@ -7,7 +7,7 @@
 | **Pregunta base:** | ¿Qué salones requieren HOY control de acceso por proximidad al aforo? |
 | **Product Goal:** | El administrador puede saber que salones alcanzan la saturacion de invitados, usando los datos del umbral de aforo por salon. El gerente puede gestionar la ampliacion, subdivision o reprogramacion con los datos semanales. |
 | **Decisiones que apoya:** | [Matriz de decision](./dss/matriz-decision-indicador.md) |
-|**Stack:** | BD relacional PostgreSQL 18 + ASP.NET Core + frontend |
+|**Stack:** | BD relacional PostgreSQL 18 + ASP.NET Core (.NET 10) + frontend React 19/Vite/Tailwind servido por Nginx (Docker Compose: db, api, web) |
 
 ----
 

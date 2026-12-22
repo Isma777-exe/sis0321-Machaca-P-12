@@ -30,21 +30,21 @@ $H_{RD} = H_I / 0.65$
 
 | ID | Elemento | h ideales | Estado |
 |---|---|---:|---|
-| H5 | **Configurar `pct_aviso` por salón** | **2** | Pendiente |
-| T5.1 | `UPDATE pct_aviso` con validación (>0, ≤100, o NULL) | 1 | Pendiente |
-| T5.2 | Pruebas: NULL→80; 80→NULL; fuera de rango rechazado | 1 | Pendiente |
-| H6 | **Consultar alertas con brecha** | **4** | Pendiente |
-| T6.1 | Vista `v_alerta_aforo` (`pct > pct_aviso`, `IS NOT NULL`, `brecha`) | 1.5 | Pendiente |
-| T6.2 | Prueba dataset dorado: Salón A alerta, brecha 10 | 0.5 | Pendiente |
-| T6.3 | Pruebas borde: B igualdad no alerta; C NULL no alerta | 1 | Pendiente |
-| T6.4 | Consulta / pantalla de alertas | 1 | Pendiente |
-| H7 | **Panel ordenado por brecha descendente** | **3** | Pendiente |
-| T7.1 | UI del panel con `ORDER BY brecha DESC` | 1.5 | Pendiente |
-| T7.2 | Pruebas: orden con varias alertas; panel vacío | 1 | Pendiente |
-| T7.3 | Verificar exclusión de igualdad y NULL del panel | 0.5 | Pendiente |
-| H8 | **Resumen de la pregunta base** | **2** | Pendiente |
-| T8.1 | Consulta `COUNT(*)` + `COALESCE(SUM(brecha),0)` | 1 | Pendiente |
-| T8.2 | Pruebas: dorado→1 alerta / brecha 10; sin alertas→0 / 0 | 1 | Pendiente |
+| H5 | **Configurar `pct_aviso` por salón** | **2** | Hecha |
+| T5.1 | `UPDATE pct_aviso` con validación (>0, ≤100, o NULL) | 1 | Hecha |
+| T5.2 | Pruebas: NULL→80; 80→NULL; fuera de rango rechazado | 1 | Hecha |
+| H6 | **Consultar alertas con brecha** | **4** | Hecha |
+| T6.1 | Vista `v_alerta_aforo` (`pct > pct_aviso`, `IS NOT NULL`, `brecha`) | 1.5 | Hecha |
+| T6.2 | Prueba dataset dorado: Salón A alerta, brecha 10 | 0.5 | Hecha |
+| T6.3 | Pruebas borde: B igualdad no alerta; C NULL no alerta | 1 | Hecha |
+| T6.4 | Consulta / pantalla de alertas | 1 | Hecha |
+| H7 | **Panel ordenado por brecha descendente** | **3** | Hecha |
+| T7.1 | UI del panel con `ORDER BY brecha DESC` | 1.5 | Hecha |
+| T7.2 | Pruebas: orden con varias alertas; panel vacío | 1 | Hecha |
+| T7.3 | Verificar exclusión de igualdad y NULL del panel | 0.5 | Hecha |
+| H8 | **Resumen de la pregunta base** | **2** | Hecha |
+| T8.1 | Consulta `COUNT(*)` + `COALESCE(SUM(brecha),0)` | 1 | Hecha |
+| T8.2 | Pruebas: dorado→1 alerta / brecha 10; sin alertas→0 / 0 | 1 | Hecha |
 | | **Total Sprint 2** | **11** | |
 
 Orden sugerido por dependencias: H5 → H6 → H7 → H8.
@@ -87,3 +87,11 @@ Día 2: "H6 al 70 %. v_alerta_aforo creada; caso A (brecha 10) en verde."
 - `v_alerta_aforo` cumple RN-04/05; dataset dorado: solo A alerta, brecha 10.
 - Panel ordenado por brecha DESC; excluye igualdad y umbral NULL.
 - Resumen: nº alertas = 1 y brecha total = 10 en el dorado; 0 / 0 sin alertas.
+
+## Cierre (retrospectivo)
+
+Todas las historias/tareas del backlog quedaron en **Hecha** al completar
+la BD, la API y el frontend (verificación: `db/tests/verificacion.sql`
+casos 1–14 y checklist manual de la guía 3 §13). El burndown «Real» y la
+bitácora diaria no se registraron día a día; este cierre los sustituye
+sin inventar datos. Definición de terminado: [`../dod.md`](../dod.md).
