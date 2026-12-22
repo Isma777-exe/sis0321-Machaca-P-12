@@ -30,8 +30,8 @@ instalados en el host.
 ## Arranque rápido (Docker)
 
 ```bash
-git clone https://github.com/Isma777-exe/salon-eventos.git
-cd salon-eventos
+git clone https://github.com/Isma777-exe/sis0321-Machaca-P-12.git
+cd sis0321-Machaca-P-12
 cp .env.example .env     # valores locales de aula; edítalos si hay puertos ocupados
 docker compose up --build -d
 docker compose ps        # db (healthy), api y web levantados
