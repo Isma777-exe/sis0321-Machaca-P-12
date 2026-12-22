@@ -14,7 +14,7 @@ aviso al 80 %) no alerta porque la igualdad no cuenta, y el Salón C
 | --- | --- |
 | Base de datos | PostgreSQL 18 (esquema, trigger de rechazo y vistas SQL) |
 | Backend | ASP.NET Core (.NET 10), Clean Architecture, 9 endpoints |
-| Frontend | React 19 + Vite + TypeScript + Tailwind CSS v4, servido por Nginx |
+| Frontend | React 19 + Vite + TypeScript + Tailwind CSS v4, servido por Nginx | (Se realizo con IA)
 
 ## Requisitos
 
