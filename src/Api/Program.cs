@@ -9,12 +9,25 @@ builder.Services.AddProblemDetails();
 builder.Services.AddAforoInfrastructure(builder.Configuration);
 builder.Services.AddScoped<AforoService>();
 
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ReactLocal", policy =>
+        policy
+            .WithOrigins(
+                "http://localhost:5173",
+                "http://127.0.0.1:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 
 var app = builder.Build();
+
+
 app.UseExceptionHandler();
 
+
+app.UseCors("ReactLocal");
 
 
 app.MapGet("/", () => Results.Ok(new
