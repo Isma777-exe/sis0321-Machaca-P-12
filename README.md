@@ -1,5 +1,14 @@
 # Salón de eventos — Control de aforo (SIS-0321 · P-12)
 
+---
+>**LINKS:** \
+>**GITHUB:** *https://github.com/Isma777-exe/sis0321-Machaca-P-12.git* \
+>**TRELLO:** *https://trello.com/b/qO8xsmJQ/sis0321-machaca-p-12-trello* \
+>**YOUTUBE (video presentacion):**  *https://www.youtube.com/* 
+
+---
+
+
 **Pregunta base:** ¿qué salones requieren **hoy** control de acceso por
 proximidad al aforo?
 
@@ -22,10 +31,6 @@ aviso al 80 %) no alerta porque la igualdad no cuenta, y el Salón C
 [Git](https://git-scm.com/) y **Docker con Compose v2**
 (`docker compose version`). No necesitas Node, .NET ni PostgreSQL
 instalados en el host.
-
-**Ruta de desarrollo (opcional):** Node.js 24 LTS + npm 11,
-.NET SDK 10 y `psql` de PostgreSQL 18 (ver
-[Desarrollo local](#desarrollo-local-sin-compose)).
 
 ## Arranque rápido (Docker)
 

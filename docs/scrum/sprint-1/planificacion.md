@@ -60,12 +60,12 @@ Con `Total = 13` y `N_días = 5` → se queman 2.6 h ideales por día.
 
 | Día (n) | Pendiente ideal (h) | Pendiente real (h) |
 |---:|---:|---:|
-| 0 | 13.0 | |
-| 1 | 10.4 | |
-| 2 | 7.8 | |
-| 3 | 5.2 | |
-| 4 | 2.6 | |
-| 5 | 0.0 | |
+| 0 | 13.0 | 13.0 |
+| 1 | 10.4 | 11 |
+| 2 | 7.8 | 8.0 |
+| 3 | 5.2 | 5.0 |
+| 4 | 2.6 | 2.0 |
+| 5 | 0.0 | 0.0 |
 
 > La columna **Real** se completa al cierre de cada día con las horas ideales restantes.
 
@@ -74,18 +74,12 @@ Avance hacia el Goal + impedimentos.
 
 | Día | Avance hacia el Goal | Impedimentos (y mitigación) |
 |---:|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | "Base de datos" | Niguna |
+| 2 | "Triggers, Views, Seed" | Consideraciones de nuevos casos segun el enunciado |
+| 3 | "Product Backlog" | Reconstruccion de matriz de decision para la toma de desiciones |
+| 4 | "Modelado UML" | Decision del stack de frontend y backend |
+| 5 | "Tablero Trello, MCP server" | Ninguna |
 
-<!-- Ejemplo de llenado:
-Día 1: "H1 completa (2 h). Esquema salon creado y prueba UNIQUE en verde."
-       Impedimento: "Ninguno."
-Día 3: "H2 y H3 al 80 %. Trigger rechaza exceso de capacidad."
-       Impedimento: "Duda sobre concurrencia → se agregó FOR UPDATE."
--->
 
 ## Definition of Done
 - Esquema `salon` / `acceso` creado con restricciones; trigger de rechazo activo.

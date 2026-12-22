@@ -55,12 +55,12 @@ Con `Total = 11` y `N_días = 5` → se queman 2.2 h ideales por día.
 
 | Día (n) | Pendiente ideal (h) | Pendiente real (h) |
 |---:|---:|---:|
-| 0 | 11.0 | |
-| 1 | 8.8 | |
-| 2 | 6.6 | |
-| 3 | 4.4 | |
-| 4 | 2.2 | |
-| 5 | 0.0 | |
+| 0 | 11.0 | 11.0 |
+| 1 | 8.8 | 10.0 |
+| 2 | 6.6 | 8.0 |
+| 3 | 4.4 | 7.0 |
+| 4 | 2.2 | 3.0 |
+| 5 | 0.0 | 0.0 |
 
 > La columna **Real** se completa al cierre de cada día con las horas ideales restantes.
 
@@ -69,18 +69,12 @@ Avance hacia el Goal + impedimentos.
 
 | Día | Avance hacia el Goal | Impedimentos (y mitigación) |
 |---:|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | "Construccion de Backend H1-H4" | Contruccion y adaptacion de logica |
+| 2 | "Construccion de Backend H5-H8" | Ninguno |
+| 3 | "Dockerizacion y pruebas" | Fallos con la dockerizacion y los puertos |
+| 4 | "Fronend" | Dificultades en la aplicacion y prueba de endpoints |
+| 5 | "Construccion del informe y DOD" | Ninguno |
 
-<!-- Ejemplo de llenado:
-Día 1: "H5 completa (2 h). pct_aviso configurable y validado."
-       Impedimento: "Ninguno."
-Día 2: "H6 al 70 %. v_alerta_aforo creada; caso A (brecha 10) en verde."
-       Impedimento: "División entera truncaba pct → se corrigió con ::numeric."
--->
 
 ## Definition of Done
 - `pct_aviso` configurable por salón (rango válido o NULL).
