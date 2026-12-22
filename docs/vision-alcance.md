@@ -14,3 +14,7 @@
 **Fuera de alcance:** 
 - Inclusion de un guardia de seguridad para el aforo en tiempo real 
 - Resumen de cierre por salon por numero de entradas y salidas.
+- Autenticacion JWT
+- Suite automatizada de frontend
+- Proxy inversio Nginx
+- React Router
