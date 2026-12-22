@@ -30,6 +30,7 @@ instalados en el host.
 ## Arranque rápido (Docker)
 
 ```bash
+#Aplicar "sudo usermod -aG docker $USER" si es que no se asigno acceso al socker del usuario y reiniciar sesion (LINUX)
 git clone https://github.com/Isma777-exe/sis0321-Machaca-P-12.git
 cd sis0321-Machaca-P-12
 cp .env.example .env     # valores locales de aula; edítalos si hay puertos ocupados
