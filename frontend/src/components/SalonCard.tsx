@@ -30,7 +30,14 @@ export function SalonCard({
         <div>
           <h3 className="font-semibold text-slate-900">{salon.nombre}</h3>
           <p className="text-sm text-slate-500">
-            Capacidad {salon.capacidad}
+            Capacidad: {salon.capacidad}
+            
+          </p>
+          <p className="text-sm text-slate-500">
+            Porcentaje de aviso:{" "}
+            {salon.pctAviso === null
+              ? "sin umbral"
+              : formatoPorcentaje(salon.pctAviso)}
           </p>
         </div>
         {enAlerta && (

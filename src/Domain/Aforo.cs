@@ -19,7 +19,8 @@ public sealed record Ocupacion(
     int Salidas,
     int Ocupados, //columna ocupacion de la vista
     decimal Porcentaje,
-    int Cupo)
+    int Cupo,
+    decimal? PctAviso)
 {
     // RN-02 Regla de rechazo de acceso: Si la cantidad de personas que intenta 
     // ingresar es mayor a la capacidad del salón, se rechaza el acceso.

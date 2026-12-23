@@ -40,7 +40,7 @@ export function CambiarAvisoForm({
     if (!sinUmbral) {
       pctAviso = Number(avisoTexto.replace(",", "."));
       if (avisoTexto.trim() === "" || !(pctAviso > 0) || pctAviso > 100) {
-        setError("Escribe un porcentaje entre 0 y 100, o marca “sin umbral”.");
+        setError("Escribe un porcentaje mayor a 0 y menor o igual 100, o marca “sin umbral”.");
         return;
       }
     }

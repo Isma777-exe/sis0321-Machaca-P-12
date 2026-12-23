@@ -8,6 +8,8 @@ export interface Ocupacion {
   ocupados: number;
   porcentaje: number;
   cupo: number;
+  /** `null` = sin umbral de aviso (RN-05). */
+  pctAviso: number | null;
 }
 
 /** Fila de GET /panel-aforo y de GET /alertas-aforo (vista v_alerta_aforo). */

@@ -172,7 +172,7 @@ public sealed class PostgresAforoStore(
         CancellationToken ct)
     {
         const string sql = """
-            SELECT salon_id, nombre, capacidad, ingresos, salidas, ocupacion, pct, cupo
+            SELECT salon_id, nombre, capacidad, ingresos, salidas, ocupacion, pct, cupo, pct_aviso
             FROM v_ocupacion
             WHERE @id IS NULL OR salon_id = @id
             ORDER BY nombre
@@ -192,7 +192,8 @@ public sealed class PostgresAforoStore(
                 reader.GetInt32(4),
                 reader.GetInt32(5),
                 reader.GetDecimal(6),
-                reader.GetInt32(7)));
+                reader.GetInt32(7),
+                reader.IsDBNull(8) ? null : reader.GetDecimal(8)));
         return items;
     }
 

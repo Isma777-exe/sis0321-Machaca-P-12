@@ -15,7 +15,8 @@ SELECT s.id AS salon_id,
        COALESCE(x.salidas, 0)::integer AS salidas,
        (COALESCE(x.ingresos, 0) - COALESCE(x.salidas, 0))::integer AS ocupacion,
        ROUND((COALESCE(x.ingresos, 0) - COALESCE(x.salidas, 0))::numeric * 100 / s.capacidad, 2) AS pct,
-       (s.capacidad - (COALESCE(x.ingresos, 0) - COALESCE(x.salidas, 0)))::integer AS cupo
+       (s.capacidad - (COALESCE(x.ingresos, 0) - COALESCE(x.salidas, 0)))::integer AS cupo,
+       s.pct_aviso AS pct_aviso
 FROM salon s
 LEFT JOIN saldo x ON x.salon_id = s.id;
 
