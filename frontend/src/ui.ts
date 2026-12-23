@@ -39,7 +39,7 @@ export function formatoPorcentaje(valor: number): string {
   return `${valor.toFixed(2).replace(".", ",")} %`;
 }
 
-/** 10 -> "10,00 puntos" para la brecha. */
+/** 10 -> "10,00 personas" para la brecha. */
 export function formatoPuntos(valor: number): string {
-  return `${valor.toFixed(2).replace(".", ",")} puntos`;
+  return `${valor.toFixed(2).replace(".", ",")} personas`;
 }
