@@ -4,7 +4,7 @@
 >**LINKS:** \
 >**GITHUB:** *https://github.com/Isma777-exe/sis0321-Machaca-P-12.git* \
 >**TRELLO:** *https://trello.com/b/qO8xsmJQ/sis0321-machaca-p-12-trello* \
->**YOUTUBE (video presentacion):**  *https://www.youtube.com/* 
+>**YOUTUBE (video presentacion):**  *https://youtu.be/umg56U7eKMg* 
 
 ---
 
